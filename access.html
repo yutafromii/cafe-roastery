@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>アクセス｜Cafe Lento</title>
+  <meta name="description" content="Cafe Lentoのアクセス情報。住所・営業時間・交通手段・Googleマップ。ベビーカー/車椅子OK。東京駅丸の内口すぐ。" />
+
+  <!-- OGP（任意） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="アクセス｜Cafe Lento">
+  <meta property="og:description" content="住所・営業時間・交通手段・Googleマップ。東京駅丸の内口すぐ。">
+  <meta property="og:image" content="images/ogp-cafe.jpg">
+  <meta property="og:url" content="access.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: { 50: '#FBF6F2', 100: '#F5EAE0', 200: '#EBD7C5', 300: '#DFBFA4', 400: '#C79774', 500: '#A46F4E', 600: '#7F5536', 700: '#5E3F27', 800: '#452E1D', 900: '#2F2015' },
+            honey: { 50: '#FFF9E9', 200: '#FDE3A7', 400: '#F5C66A', 600: '#E3A425' },
+            leaf: { 50: '#EEF7F1', 300: '#BEE0C9', 600: '#76B493' }
+          },
+          fontFamily: {
+            sans: ["Noto Sans JP", "sans-serif"],
+            inter: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            clay: '0 10px 24px rgba(17,24,39,.08), inset 0 -1px 4px rgba(255,255,255,.5)',
+            soft: '0 16px 36px rgba(17,24,39,.10)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base{
+      html{scroll-behavior:smooth}
+      body{@apply bg-white text-slate-800 font-sans}
+      .container-1200{@apply max-w-[1200px] mx-auto px-6}
+    }
+    @layer components{
+      .btn{@apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn:focus-visible{@apply ring-2 ring-honey-400 ring-offset-2}
+      .btn-primary{@apply bg-honey-600 text-white hover:bg-honey-400}
+      .btn-ghost{@apply bg-white text-slate-800 border border-slate-200 hover:bg-slate-50}
+      .pill{@apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans bg-honey-50 text-slate-700 border border-amber-100}
+      .card{@apply bg-white border border-slate-200 rounded-3xl p-6 shadow transition}
+      .card:hover{@apply -translate-y-0.5 shadow-soft}
+      .nav-link{@apply relative px-3 py-1 rounded-full transition font-sans text-sm text-slate-700}
+      .nav-link:hover{@apply bg-slate-100}
+      .nav-link.active{ @apply bg-slate-900 text-white }
+      .band{@apply bg-slate-50}
+      .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+      .reveal.in{opacity:1; transform:translateY(0)}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top Notice（TOPと同一デザイン） -->
+  <div class="band border-b border-slate-200">
+    <div class="container-1200 py-2 text-xs font-sans text-slate-600 flex items-center justify-between">
+      <span>平日 9:00–19:00 / 土日 10:00–18:00｜無料Wi-Fi・電源あり・テイクアウトOK</span>
+      <a href="tel:0312345678"
+        class="underline decoration-honey-600 decoration-2 underline-offset-4 hover:opacity-90">TEL 03-1234-5678</a>
+    </div>
+  </div>
+
+  <!-- Header（TOPと統一） -->
+  <header id="site-header"
+    class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
+    <div class="container-1200 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-honey-600 font-bold tracking-wide">Cafe Lento</a>
+      <button class="md:hidden p-2 rounded-full bg-slate-100" aria-label="メニュー" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-2" data-menu>
+        <a href="menu.html" class="nav-link">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link">私たち</a>
+        <a href="access.html" class="nav-link active">アクセス</a>
+        <a href="contact.html" class="btn btn-primary ml-2">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="md:hidden hidden border-t border-slate-200" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-2 text-sm font-sans">
+        <a href="menu.html" class="nav-link">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link">私たち</a>
+        <a href="access.html" class="nav-link active">アクセス</a>
+        <a href="contact.html" class="btn btn-primary mt-2">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero（明るい写真×白～蜂蜜色の薄いベール：TOPと統一） -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="images/access-hero.jpg" alt="カフェの外観写真" class="w-full h-full object-cover">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(1200px_600px_at_20%_20%,rgba(227,164,37,.12),transparent),linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.9))]">
+        </div>
+      </div>
+      <div class="container-1200 relative py-14 md:py-20">
+        <span class="pill">東京駅丸の内口すぐ</span>
+        <h1 class="mt-4 text-3xl md:text-5xl font-semibold text-slate-900">アクセス</h1>
+        <p class="mt-3 text-slate-700">〒100-0005 東京都千代田区丸の内1-9-1 / ベビーカー・車椅子での入店可</p>
+      </div>
+    </section>
+
+    <!-- 基本情報 + 地図 -->
+    <section class="container-1200 py-14 md:py-18">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="card reveal in">
+          <h2 class="text-xl md:text-2xl font-semibold text-slate-900">店舗情報</h2>
+          <dl class="mt-4 grid grid-cols-3 gap-y-2 text-sm">
+            <dt class="text-slate-500">住所</dt>
+            <dd class="col-span-2">〒100-0005 東京都千代田区丸の内1-9-1</dd>
+            <dt class="text-slate-500">電話</dt>
+            <dd class="col-span-2"><a href="tel:0312345678" class="underline decoration-honey-600">03-1234-5678</a></dd>
+            <dt class="text-slate-500">営業時間</dt>
+            <dd class="col-span-2">平日 9:00–19:00 / 土日 10:00–18:00</dd>
+            <dt class="text-slate-500">定休日</dt>
+            <dd class="col-span-2">火曜</dd>
+            <dt class="text-slate-500">設備</dt>
+            <dd class="col-span-2">無料Wi-Fi・電源・おむつ替え台</dd>
+            <dt class="text-slate-500">支払い</dt>
+            <dd class="col-span-2">現金 / クレカ / 各種電子マネー</dd>
+          </dl>
+          <div class="mt-6 flex gap-3">
+            <a href="contact.html" class="btn btn-primary">問い合わせる</a>
+            <a href="menu.html" class="btn btn-ghost">メニューを見る</a>
+          </div>
+        </div>
+
+        <figure class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm bg-white reveal">
+          <div class="relative w-full" style="padding-top:66.6667%;">
+            <iframe class="absolute inset-0 w-full h-full"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.967467226332!2d139.7625934766144!3d35.68123622911505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188beb1ab5d6af%3A0x2f5a62aac7aa2e17!2z5p2x5Lqs5biC!5e0!3m2!1sja!2sjp!4v1700000000000"
+              style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              aria-label="東京駅周辺の地図（Googleマップ）"></iframe>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- アクセス方法（カード3列） -->
+    <section class="band border-y border-slate-200">
+      <div class="container-1200 py-14 md:py-18">
+        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">アクセス方法</h2>
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <article class="card">
+            <h3 class="font-semibold text-slate-900">電車でお越しの方</h3>
+            <p class="mt-2 text-sm text-slate-700">JR「東京駅」丸の内中央口より徒歩3分。地下からのご来店は丸の内北口方面が便利です。</p>
+          </article>
+          <article class="card">
+            <h3 class="font-semibold text-slate-900">バスでお越しの方</h3>
+            <p class="mt-2 text-sm text-slate-700">都営バス「東京駅丸の内北口」下車 徒歩2分。降車後、丸の内駅舎を右手に直進。</p>
+          </article>
+          <article class="card">
+            <h3 class="font-semibold text-slate-900">お車でお越しの方</h3>
+            <p class="mt-2 text-sm text-slate-700">周辺コインP多数（提携なし）。週末は混雑するため公共交通機関のご利用をおすすめします。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- よくある質問（短め） -->
+    <section class="container-1200 py-14 md:py-18">
+      <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">よくあるご質問</h2>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <article class="card">
+          <h3 class="font-semibold">ベビーカー・車椅子は入れますか？</h3>
+          <p class="mt-2 text-sm text-slate-700">はい、段差のない入口と広めの通路をご用意しています。お席の確保は事前にお電話ください。</p>
+        </article>
+        <article class="card">
+          <h3 class="font-semibold">席の予約はできますか？</h3>
+          <p class="mt-2 text-sm text-slate-700">週末は混雑のためお席の予約は承っていません。平日のみ時間帯によって対応可能です。</p>
+        </article>
+      </div>
+      <div class="mt-8 flex gap-3">
+        <a href="contact.html" class="btn btn-primary">お問い合わせ</a>
+        <a href="index.html#access" class="btn btn-ghost">TOPのアクセスへ</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer（TOPと統一） -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="container-1200 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-semibold text-honey-700">Cafe Lento</div>
+        <p class="mt-2 text-slate-600">灯りと木の香りに包まれる、あたたかな時間を。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="menu.html" class="hover:underline">メニュー</a>
+        <a href="beans.html" class="hover:underline">コーヒー豆</a>
+        <a href="story.html" class="hover:underline">私たち</a>
+        <a href="access.html" class="hover:underline">アクセス</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 Cafe Lento</div>
+    </div>
+  </footer>
+
+  <!-- UI scripts（TOPと同じ） -->
+  <script>
+      // モバイルメニュー
+      (() => {
+        const btn = document.querySelector('[data-menu-btn]');
+        const drawer = document.querySelector('[data-drawer]');
+        const nav = document.querySelector('[data-menu]');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', () => {
+          const isHidden = nav.classList.contains('hidden');
+          nav.classList.toggle('hidden');
+          if (drawer) drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', (!isHidden).toString());
+        });
+      })();
+
+    // スクロール影
+    (() => {
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('shadow', (window.scrollY || 0) > 4);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+
+    // Reveal
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    })();
+  </script>
+</body>
+
+</html>

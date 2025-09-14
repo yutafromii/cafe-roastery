@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>私たちのこと｜Cafe Lento</title>
+  <meta name="description" content="Cafe Lentoのストーリー。店名の由来、素材と焙煎のこだわり、オーナー紹介、沿革、コミュニティとのつながりをご紹介します。" />
+
+  <!-- OGP（任意） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="私たちのこと｜Cafe Lento">
+  <meta property="og:description" content="店名の由来、素材と焙煎のこだわり、オーナー、沿革。Cafe Lentoのストーリー。">
+  <meta property="og:image" content="images/ogp-cafe.jpg">
+  <meta property="og:url" content="story.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: { 50: '#FBF6F2', 100: '#F5EAE0', 200: '#EBD7C5', 300: '#DFBFA4', 400: '#C79774', 500: '#A46F4E', 600: '#7F5536', 700: '#5E3F27', 800: '#452E1D', 900: '#2F2015' },
+            honey: { 50: '#FFF9E9', 200: '#FDE3A7', 400: '#F5C66A', 600: '#E3A425' },
+            leaf: { 50: '#EEF7F1', 300: '#BEE0C9', 600: '#76B493' }
+          },
+          fontFamily: {
+            sans: ["Noto Sans JP", "sans-serif"],
+            inter: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            clay: '0 10px 24px rgba(17,24,39,.08), inset 0 -1px 4px rgba(255,255,255,.5)',
+            soft: '0 16px 36px rgba(17,24,39,.10)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base{
+      html{ scroll-behavior:smooth }
+      body{ @apply bg-white text-slate-800 font-sans }
+      .container-1200{ @apply max-w-[1200px] mx-auto px-6 }
+    }
+    @layer components{
+      .btn{ @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition shadow-sm }
+      .btn:hover{ @apply -translate-y-0.5 shadow }
+      .btn:focus-visible{ @apply ring-2 ring-honey-400 ring-offset-2 }
+      .btn-primary{ @apply bg-honey-600 text-white hover:bg-honey-400 }
+      .btn-ghost{ @apply bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 }
+
+      .pill{ @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans bg-honey-50 text-slate-700 border border-amber-100 }
+      .card{ @apply bg-white border border-slate-200 rounded-3xl p-6 shadow-sm transition }
+      .card:hover{ @apply -translate-y-0.5 shadow-soft }
+
+      .nav-link{ @apply relative px-3 py-1 rounded-full transition font-sans text-sm text-slate-700 }
+      .nav-link:hover{ @apply bg-slate-100 }
+      .nav-link.active{ @apply bg-slate-900 text-white }
+
+      .band{ @apply bg-slate-50 }
+      .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease }
+      .reveal.in{ opacity:1; transform:translateY(0) }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top Notice（共通） -->
+  <div class="band border-b border-slate-200">
+    <div class="container-1200 py-2 text-xs font-sans text-slate-600 flex items-center justify-between">
+      <span>平日 9:00–19:00 / 土日 10:00–18:00｜無料Wi-Fi・電源あり・テイクアウトOK</span>
+      <a href="tel:0312345678"
+        class="underline decoration-honey-600 decoration-2 underline-offset-4 hover:opacity-90">TEL 03-1234-5678</a>
+    </div>
+  </div>
+
+  <!-- Header（共通） -->
+  <header id="site-header"
+    class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
+    <div class="container-1200 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-honey-600 font-bold tracking-wide">Cafe Lento</a>
+      <button class="md:hidden p-2 rounded-full bg-slate-100" aria-label="メニュー" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-2" data-menu>
+        <a href="menu.html" class="nav-link">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link active">私たち</a>
+        <a href="access.html" class="nav-link">アクセス</a>
+        <a href="contact.html" class="btn btn-primary ml-2">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="md:hidden hidden border-t border-slate-200" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-2 text-sm font-sans">
+        <a href="menu.html" class="nav-link">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link active">私たち</a>
+        <a href="access.html" class="nav-link">アクセス</a>
+        <a href="contact.html" class="btn btn-primary mt-2">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero（TOPと同文法：写真 + 薄い白グラデ） -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="images/story-hero.jpg" alt="朝のやわらかな光が差し込む店内" class="w-full h-[320px] md:h-[460px] object-cover">
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.85))]"></div>
+      </div>
+      <div class="container-1200 relative py-10 md:py-16">
+        <span class="pill">Our Story</span>
+        <h1 class="mt-3 text-3xl md:text-5xl font-semibold leading-tight text-slate-900">ゆっくり、ほどよく。日常に寄り添う一杯を。</h1>
+        <p class="mt-3 max-w-2xl text-slate-700">
+          店名の「Lento」はイタリア語で“ゆっくり”。忙しい日々の合間に深呼吸できるような時間をお届けしたい。私たちの想いと、コーヒーづくりの背景をご紹介します。</p>
+      </div>
+    </section>
+
+    <!-- Three pillars（白カード） -->
+    <section class="container-1200 py-14 md:py-18">
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="card reveal">
+          <h2 class="font-semibold text-slate-900">時間</h2>
+          <p class="mt-2 text-[15px] md:text-base text-slate-700 leading-relaxed">
+            朝は静かに、昼は朗らかに、夜はしっとり。灯りと音で“ちょうどいい”居心地を設計しています。</p>
+        </article>
+        <article class="card reveal">
+          <h2 class="font-semibold text-slate-900">素材</h2>
+          <p class="mt-2 text-[15px] md:text-base text-slate-700 leading-relaxed">
+            産地背景を大切に。フェアトレードや環境配慮型農園の豆を中心に、焼き菓子は国産小麦・きび砂糖を使用。</p>
+        </article>
+        <article class="card reveal">
+          <h2 class="font-semibold text-slate-900">手仕事</h2>
+          <p class="mt-2 text-[15px] md:text-base text-slate-700 leading-relaxed">
+            焙煎は小ロットで丁寧に。抽出は一杯ごとにレシピを調整し、季節やロットに合わせて最適点を探ります。</p>
+        </article>
+      </div>
+
+      <!-- KPI -->
+      <dl class="mt-10 grid grid-cols-3 gap-6 text-center">
+        <div class="reveal">
+          <dt class="text-3xl md:text-4xl font-semibold text-slate-900">2018</dt>
+          <dd class="text-xs text-slate-500 mt-1">創業</dd>
+        </div>
+        <div class="reveal">
+          <dt class="text-3xl md:text-4xl font-semibold text-slate-900">12+</dt>
+          <dd class="text-xs text-slate-500 mt-1">年間限定ブレンド</dd>
+        </div>
+        <div class="reveal">
+          <dt class="text-3xl md:text-4xl font-semibold text-slate-900">92%</dt>
+          <dd class="text-xs text-slate-500 mt-1">リピート率（店内/豆）</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Owner -->
+    <section class="band border-y border-slate-200">
+      <div class="container-1200 py-14 md:py-18 grid md:grid-cols-2 gap-10 items-center">
+        <figure class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm reveal">
+          <img src="images/owner.jpg" alt="オーナー・ロースターのポートレート" class="w-full h-full object-cover">
+        </figure>
+        <div class="reveal">
+          <span class="pill">Owner / Roaster</span>
+          <h2 class="mt-3 text-2xl md:text-3xl font-semibold text-slate-900">店主・焙煎士　川辺 玲（かわべ れい）</h2>
+          <p class="mt-3 text-slate-700 leading-relaxed">
+            音楽業界から転身。旅先で出会った小さな焙煎所に魅了され、コーヒーの道へ。素材の背景を伝えること、“日常を少しやさしくする一杯”を目指しています。</p>
+          <ul class="mt-4 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li>J.C.Q.A. コーヒーインストラクター2級</li>
+            <li>ハンドドリップ競技大会 地区予選出場</li>
+            <li>季節のブレンド監修・企業向けレシピ提供</li>
+          </ul>
+          <div class="mt-5 flex gap-3">
+            <a href="beans.html" class="btn btn-ghost">コーヒー豆を見る</a>
+            <a href="menu.html" class="btn btn-primary">ドリンクメニューへ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beans & Roast Policy（白カード2枚） -->
+    <section class="container-1200 py-14 md:py-18">
+      <div class="grid md:grid-cols-2 gap-10 items-start">
+        <div class="card reveal">
+          <h3 class="font-semibold text-slate-900">豆のセレクト</h3>
+          <p class="mt-2 text-slate-700 leading-relaxed">
+            標高・精製・収穫時期を見極め、フローラルからチョコ系まで表情の違いを楽しめるラインナップに。カッピングでブレの少ないロットを選びます。</p>
+          <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li>エチオピア（ウォッシュト/ナチュラル）</li>
+            <li>中米クリーンカップ（グアテマラ/コスタリカ）</li>
+            <li>ブラジル（ナッツ/カカオ系）</li>
+          </ul>
+          <a href="beans.html" class="mt-4 inline-flex btn btn-ghost">豆のページへ</a>
+        </div>
+        <div class="card reveal">
+          <h3 class="font-semibold text-slate-900">焙煎と抽出</h3>
+          <p class="mt-2 text-slate-700 leading-relaxed">小型直火式で微調整。浅煎りは透明感と香り、深煎りは甘さと余韻を重視。抽出は豆/焙煎度/気温湿度に応じてレシピを最適化。</p>
+          <ul class="mt-3 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li>浅煎り：花/柑橘のアロマを活かす低温短時間</li>
+            <li>中煎り：甘さとコクのバランスを重視</li>
+            <li>深煎り：冷めても甘い後味</li>
+          </ul>
+          <a href="menu.html" class="mt-4 inline-flex btn btn-ghost">ドリンクメニューへ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline（白ボックス×薄枠：統一トーン） -->
+    <section class="band border-y border-slate-200">
+      <div class="container-1200 py-14 md:py-18">
+        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">沿革</h2>
+        <ol class="mt-6 relative rounded-3xl bg-white border border-slate-200 p-6">
+          <li class="pl-6 border-l-2 border-honey-200 relative py-4 reveal">
+            <span class="absolute -left-1.5 top-4 w-3 h-3 rounded-full bg-honey-600"></span>
+            <p class="text-sm text-slate-500">2016</p>
+            <p class="font-medium text-slate-900">旅先の焙煎所でコーヒーに出会う</p>
+          </li>
+          <li class="pl-6 border-l-2 border-honey-200 relative py-4 reveal">
+            <span class="absolute -left-1.5 top-4 w-3 h-3 rounded-full bg-honey-600"></span>
+            <p class="text-sm text-slate-500">2018</p>
+            <p class="font-medium text-slate-900">Cafe Lento 開業（テイクアウト中心）</p>
+          </li>
+          <li class="pl-6 border-l-2 border-honey-200 relative py-4 reveal">
+            <span class="absolute -left-1.5 top-4 w-3 h-3 rounded-full bg-honey-600"></span>
+            <p class="text-sm text-slate-500">2021</p>
+            <p class="font-medium text-slate-900">席数とフード拡充、季節ブレンド開始</p>
+          </li>
+          <li class="pl-6 border-l-2 border-honey-200 relative py-4 reveal">
+            <span class="absolute -left-1.5 top-4 w-3 h-3 rounded-full bg-honey-600"></span>
+            <p class="text-sm text-slate-500">2024</p>
+            <p class="font-medium text-slate-900">自家焙煎設備を導入、豆販売を本格化</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Gallery（白枠×影：統一） -->
+    <section class="container-1200 py-14 md:py-18" aria-label="店内ギャラリー">
+      <div class="grid md:grid-cols-3 gap-4">
+        <figure class="aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm reveal">
+          <img src="images/gallery-01.jpg" alt="朝の窓辺とコーヒー"
+            class="w-full h-full object-cover hover:scale-105 transition">
+        </figure>
+        <figure class="aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm reveal">
+          <img src="images/gallery-02.jpg" alt="焼き菓子のショーケース"
+            class="w-full h-full object-cover hover:scale-105 transition">
+        </figure>
+        <figure class="aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm reveal">
+          <img src="images/gallery-03.jpg" alt="ハンドドリップの様子"
+            class="w-full h-full object-cover hover:scale-105 transition">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Neighborhood / Press（構造はそのままトーン統一） -->
+    <section class="band border-y border-slate-200">
+      <div class="container-1200 py-14 md:py-18 grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">まちと、つながる</h2>
+          <p class="mt-3 text-[15px] md:text-base text-slate-700 leading-relaxed">コーヒー教室や読み聞かせの朝、近隣店とのポップアップ…
+            カップ一杯の小さな出会いから、やさしい循環が広がると信じています。</p>
+          <ul class="mt-4 text-sm text-slate-700 list-disc pl-5 space-y-1">
+            <li>月1回：ハンドドリップワークショップ</li>
+            <li>季節の菓子 × 近隣ベーカリーのコラボ</li>
+            <li>売上の一部を地域の図書活動へ寄付</li>
+          </ul>
+        </div>
+        <figure class="rounded-3xl overflow-hidden border border-slate-200 shadow-sm reveal">
+          <img src="images/community.jpg" alt="コミュニティイベントの様子" class="w-full h-full object-cover">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Media / Press -->
+    <section class="container-1200 py-14 md:py-18">
+      <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">メディア掲載</h2>
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+        <article class="card reveal">
+          <h3 class="font-semibold text-slate-900">TOKYO CAFE GUIDE 2024</h3>
+          <p class="mt-2 text-sm text-slate-600">“日常に寄り添うブレンド”として紹介されました。</p>
+          <a href="#" class="mt-3 inline-flex btn btn-ghost">掲載を見る</a>
+        </article>
+        <article class="card reveal">
+          <h3 class="font-semibold text-slate-900">Neighborhood Magazine</h3>
+          <p class="mt-2 text-sm text-slate-600">地域とつながる取り組みが特集されました。</p>
+          <a href="#" class="mt-3 inline-flex btn btn-ghost">掲載を見る</a>
+        </article>
+        <article class="card reveal">
+          <h3 class="font-semibold text-slate-900">Barista Journal</h3>
+          <p class="mt-2 text-sm text-slate-600">焙煎プロファイルの工夫を紹介。</p>
+          <a href="#" class="mt-3 inline-flex btn btn-ghost">掲載を見る</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA（TOPと同トーン） -->
+    <section class="container-1200 my-12">
+      <div
+        class="rounded-[28px] border border-slate-200 bg-white p-6 md:p-8 grid md:grid-cols-3 gap-6 items-center shadow-sm">
+        <div class="md:col-span-2">
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">季節のブレンド便り</h2>
+          <p class="mt-2 text-slate-700">新豆の入荷や限定スイーツの情報を、月に1回お届けします。</p>
+        </div>
+        <form action="contact.html" class="flex flex-col sm:flex-row gap-3 w-full">
+          <input class="border rounded px-3 py-2 font-sans flex-1" placeholder="メールアドレス（you@example.com）"
+            aria-label="メールアドレス">
+          <button class="btn btn-primary font-sans">購読する</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="container-1200 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-semibold text-honey-700">Cafe Lento</div>
+        <p class="mt-2 text-slate-600">灯りと木の香りに包まれる、あたたかな時間を。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="menu.html" class="hover:underline">メニュー</a>
+        <a href="beans.html" class="hover:underline">コーヒー豆</a>
+        <a href="story.html" class="hover:underline">私たち</a>
+        <a href="access.html" class="hover:underline">アクセス</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 Cafe Lento</div>
+    </div>
+  </footer>
+
+  <!-- UI scripts（TOPと同一の最小JS） -->
+  <script>
+      // モバイルメニュー
+      (() => {
+        const btn = document.querySelector('[data-menu-btn]');
+        const nav = document.querySelector('[data-menu]');
+        const drawer = document.querySelector('[data-drawer]');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', () => {
+          const isHidden = nav.classList.contains('hidden');
+          nav.classList.toggle('hidden');
+          if (drawer) drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', (!isHidden).toString());
+        });
+      })();
+
+    // Header shadow
+    (() => {
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('shadow', (window.scrollY || 0) > 4);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+
+    // Reveal
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    })();
+  </script>
+</body>
+
+</html>

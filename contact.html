@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>お問い合わせ｜Cafe Lento</title>
+  <meta name="description" content="ご予約・貸切・メディア取材・お仕事のご相談など、お気軽にお問い合わせください。自動返信メールで受付をお知らせします。" />
+
+  <!-- OGP（任意） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="お問い合わせ｜Cafe Lento">
+  <meta property="og:description" content="ご予約・貸切・メディア取材・お仕事のご相談など、お気軽にお問い合わせください。">
+  <meta property="og:image" content="images/ogp-cafe.jpg">
+  <meta property="og:url" content="contact.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: { 50: '#FBF6F2', 100: '#F5EAE0', 200: '#EBD7C5', 300: '#DFBFA4', 400: '#C79774', 500: '#A46F4E', 600: '#7F5536', 700: '#5E3F27', 800: '#452E1D', 900: '#2F2015' },
+            honey: { 50: '#FFF9E9', 200: '#FDE3A7', 400: '#F5C66A', 600: '#E3A425' },
+            leaf: { 50: '#EEF7F1', 300: '#BEE0C9', 600: '#76B493' }
+          },
+          fontFamily: {
+            sans: ["Noto Sans JP", "sans-serif"],
+            inter: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            clay: '0 10px 24px rgba(17,24,39,.08), inset 0 -1px 4px rgba(255,255,255,.5)',
+            soft: '0 16px 36px rgba(17,24,39,.10)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base{
+      html{scroll-behavior:smooth}
+      body{@apply bg-white text-slate-800 font-sans}
+      .container-1200{@apply max-w-[1200px] mx-auto px-6}
+    }
+    @layer components{
+      .btn{@apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn:focus-visible{@apply ring-2 ring-honey-400 ring-offset-2}
+      .btn-primary{@apply bg-honey-600 text-white hover:bg-honey-400}
+      .btn-ghost{@apply bg-white text-slate-800 border border-slate-200 hover:bg-slate-50}
+      .pill{@apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans bg-honey-50 text-slate-700 border border-amber-100}
+      .card{@apply bg-white border border-slate-200 rounded-3xl p-6 shadow transition}
+      .card:hover{@apply -translate-y-0.5 shadow-soft}
+      .nav-link{@apply relative px-3 py-1 rounded-full transition font-sans text-sm text-slate-700}
+      .nav-link:hover{@apply bg-slate-100}
+      .band{@apply bg-slate-50}
+      .input{@apply w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-honey-400 focus:border-honey-400}
+      .help{@apply text-xs text-slate-500}
+      .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+      .reveal.in{opacity:1; transform:translateY(0)}
+      .field-error[aria-invalid="true"]{@apply border-red-500}
+    }
+  </style>
+
+  <!-- 構造化データ（任意） -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"ContactPage",
+    "name":"お問い合わせ｜Cafe Lento",
+    "url":"contact.html",
+    "about":{
+      "@type":"LocalBusiness",
+      "name":"Cafe Lento",
+      "address":{"@type":"PostalAddress","postalCode":"100-0005","addressRegion":"東京都","addressLocality":"千代田区丸の内","streetAddress":"1-9-1"}
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <!-- Skip -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top Notice（TOPと同じ） -->
+  <div class="band border-b border-slate-200">
+    <div class="container-1200 py-2 text-xs font-sans text-slate-600 flex items-center justify-between">
+      <span>平日 9:00–19:00 / 土日 10:00–18:00｜無料Wi-Fi・電源あり・テイクアウトOK</span>
+      <a href="tel:0312345678"
+        class="underline decoration-honey-600 decoration-2 underline-offset-4 hover:opacity-90">TEL 03-1234-5678</a>
+    </div>
+  </div>
+
+  <!-- Header（TOPと統一） -->
+  <header id="site-header"
+    class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
+    <div class="container-1200 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-honey-600 font-bold tracking-wide">Cafe Lento</a>
+      <button class="md:hidden p-2 rounded-full bg-slate-100" aria-label="メニュー" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-2" data-menu>
+        <a href="menu.html" class="nav-link">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link">私たち</a>
+        <a href="access.html" class="nav-link">アクセス</a>
+        <a href="contact.html" class="btn btn-primary ml-2">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="md:hidden hidden border-t border-slate-200" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-2 text-sm font-sans">
+        <a href="menu.html" class="nav-link">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link">私たち</a>
+        <a href="access.html" class="nav-link">アクセス</a>
+        <a href="contact.html" class="btn btn-primary mt-2">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero（TOPと同系の明るいオーバーレイ） -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="images/contact-hero.jpg" alt="木のテーブルと便箋、コーヒー" class="w-full h-full object-cover">
+        <div
+          class="absolute inset-0 bg-[radial-gradient(1200px_600px_at_20%_20%,rgba(227,164,37,.15),transparent),linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,.9))]">
+        </div>
+      </div>
+      <div class="container-1200 relative py-14 md:py-20">
+        <span class="pill">自動返信メールで受付</span>
+        <h1 class="mt-4 text-3xl md:text-5xl font-semibold text-slate-900">お問い合わせ</h1>
+        <p class="mt-2 text-slate-700">ご予約・貸切・メディア取材・お仕事のご相談など、お気軽にどうぞ。</p>
+      </div>
+    </section>
+
+    <!-- フォーム + サイド情報 -->
+    <section class="container-1200 py-14 md:py-18">
+      <div class="grid md:grid-cols-3 gap-8 items-start">
+        <!-- フォーム -->
+        <div class="md:col-span-2 card reveal in">
+          <h2 class="text-xl md:text-2xl font-semibold text-slate-900">お問い合わせフォーム</h2>
+          <p class="mt-2 text-[15px] text-slate-600">※ <span class="text-red-600">＊必須</span>
+            の項目をご入力ください。送信後、受付メールを自動送信します。</p>
+
+          <form class="mt-6 grid gap-5" action="thanks.html" method="post" novalidate>
+            <div>
+              <label for="name" class="block text-sm font-medium">お名前 <span class="text-red-600">＊</span></label>
+              <input id="name" name="name" type="text" class="input" required aria-describedby="nameHelp" />
+              <p id="nameHelp" class="help">例）山田 太郎</p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium">メールアドレス <span class="text-red-600">＊</span></label>
+              <input id="email" name="email" type="email" class="input" required inputmode="email"
+                aria-describedby="emailHelp" />
+              <p id="emailHelp" class="help">受付メールをお送りします。ドメイン「@cafelento.jp」からの受信許可をお願いします。</p>
+            </div>
+
+            <div>
+              <label for="tel" class="block text-sm font-medium">電話番号</label>
+              <input id="tel" name="tel" type="tel" class="input" inputmode="tel" aria-describedby="telHelp" />
+              <p id="telHelp" class="help">お急ぎの場合はご記入ください。必要時のみご連絡します。</p>
+            </div>
+
+            <div>
+              <label for="subject" class="block text-sm font-medium">ご用件 <span class="text-red-600">＊</span></label>
+              <select id="subject" name="subject" class="input" required aria-describedby="subjectHelp">
+                <option value="" selected disabled>選択してください</option>
+                <option>来店予約</option>
+                <option>貸切・パーティー</option>
+                <option>メディア取材</option>
+                <option>お仕事のご相談（OEM/コラボ 等）</option>
+                <option>その他のお問い合わせ</option>
+              </select>
+              <p id="subjectHelp" class="help">できるだけ近い項目をお選びください。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label for="date" class="block text-sm font-medium">ご希望日</label>
+                <input id="date" name="date" type="date" class="input" />
+              </div>
+              <div>
+                <label for="time" class="block text-sm font-medium">ご希望時間帯</label>
+                <select id="time" name="time" class="input">
+                  <option value="" selected>未定</option>
+                  <option>10:00–12:00</option>
+                  <option>12:00–15:00</option>
+                  <option>15:00–18:00</option>
+                  <option>18:00–20:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="people" class="block text-sm font-medium">人数（ご予約の場合）</label>
+              <input id="people" name="people" type="number" min="1" max="30" class="input" placeholder="例）4" />
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium">お問い合わせ内容 <span
+                  class="text-red-600">＊</span></label>
+              <textarea id="message" name="message" rows="7" class="input" required aria-describedby="messageHelp"
+                placeholder="できるだけ詳しくご記入ください。アレルギー・ご要望・取材概要など。"></textarea>
+              <p id="messageHelp" class="help">例）○月○日に4名で予約希望。誕生日ケーキの持ち込み可否を知りたい…等</p>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <input id="agree" name="agree" type="checkbox" class="mt-1" required />
+              <label for="agree" class="text-sm">個人情報の取り扱いに同意します（確認用・必須）。<br><span
+                  class="help">送信内容はSSLで暗号化されます。営業目的の送信はご遠慮ください。</span></label>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="btn btn-primary">送信する</button>
+              <a href="mailto:info@cafelento.jp" class="btn btn-ghost">メールで連絡（info@cafelento.jp）</a>
+            </div>
+
+            <p class="help">※ 自動返信が届かない場合は迷惑メールをご確認のうえ、<a href="tel:0312345678"
+                class="underline decoration-honey-600">03-1234-5678</a> までご連絡ください。</p>
+
+            <!-- ハニーポット -->
+            <div class="hidden">
+              <label>このフィールドに入力しないでください:<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
+          </form>
+        </div>
+
+        <!-- サイド情報 -->
+        <aside class="card reveal">
+          <h3 class="text-xl font-semibold">店舗情報</h3>
+          <div class="mt-3 text-sm">
+            <p>〒100-0005 東京都千代田区丸の内1-9-1（東京駅丸の内口すぐ）</p>
+            <p class="mt-1">Tel: <a href="tel:0312345678" class="underline decoration-honey-600">03-1234-5678</a></p>
+            <p>Email: <a href="mailto:info@cafelento.jp" class="underline decoration-honey-600">info@cafelento.jp</a>
+            </p>
+          </div>
+          <h4 class="mt-5 font-medium">営業時間</h4>
+          <ul class="text-sm space-y-1 mt-1">
+            <li>平日：9:00–19:00</li>
+            <li>土日：10:00–18:00</li>
+            <li class="text-slate-600">定休日：火曜日</li>
+          </ul>
+          <a href="access.html" class="mt-4 inline-flex btn btn-ghost">アクセスを見る</a>
+          <div class="mt-5 rounded-2xl overflow-hidden border border-slate-200 bg-white">
+            <iframe class="w-full h-[220px]"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3239.967467226332!2d139.7625934766144!3d35.68123622911505!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188beb1ab5d6af%3A0x2f5a62aac7aa2e17!2z5p2x5Lqs5biC!5e0!3m2!1sja!2sjp!4v1700000000000"
+              style="border:0;" loading="lazy" allowfullscreen="" referrerpolicy="no-referrer-when-downgrade"
+              aria-label="東京駅周辺の地図（Googleマップ）"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ（カード風アコーディオンでなく、統一トーンのカード2列） -->
+    <section class="band border-y border-slate-200">
+      <div class="container-1200 py-14 md:py-18">
+        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">よくあるご質問</h2>
+        <div class="mt-8 grid md:grid-cols-2 gap-6">
+          <article class="card">
+            <h3 class="font-semibold">予約は必要ですか？</h3>
+            <p class="mt-2 text-sm text-slate-700">ご予約なしでもご来店いただけますが、週末やイベント日は混雑します。確実なお席をご希望の場合はフォームで「来店予約」をお選びください。
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="font-semibold">アレルギー対応は可能ですか？</h3>
+            <p class="mt-2 text-sm text-slate-700">一部メニューで乳/小麦不使用のご提案が可能です。コンタミの可能性は避けられないため、重篤なアレルギーの方は事前にご相談ください。</p>
+          </article>
+          <article class="card">
+            <h3 class="font-semibold">貸切はできますか？</h3>
+            <p class="mt-2 text-sm text-slate-700">20〜30名程度での貸切が可能です。内容やご予算はご相談ください。簡易音響とプロジェクターの貸出も可能です。</p>
+          </article>
+          <article class="card">
+            <h3 class="font-semibold">テイクアウトは可能ですか？</h3>
+            <p class="mt-2 text-sm text-slate-700">ドリンクと一部フードのテイクアウトに対応しています。事前にお電話いただくとスムーズです。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最後のご案内（統一コンポーネント） -->
+    <section class="container-1200 my-12">
+      <div
+        class="rounded-[28px] border border-slate-200 bg-white p-6 md:p-8 grid md:grid-cols-3 gap-6 items-center shadow-sm">
+        <div class="md:col-span-2">
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">お返事は原則24時間以内。</h2>
+          <p class="mt-2 text-slate-700">お急ぎの方はお電話が確実です。営業時間外にいただいたお問い合わせは翌営業日に回答します。</p>
+        </div>
+        <div class="flex gap-3">
+          <a href="tel:0312345678" class="btn btn-ghost w-full">03-1234-5678 に電話</a>
+          <a href="menu.html" class="btn btn-primary w-full">メニューを見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer（TOPと統一） -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="container-1200 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-semibold text-honey-700">Cafe Lento</div>
+        <p class="mt-2 text-slate-600">灯りと木の香りに包まれる、あたたかな時間を。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="menu.html" class="hover:underline">メニュー</a>
+        <a href="beans.html" class="hover:underline">コーヒー豆</a>
+        <a href="story.html" class="hover:underline">私たち</a>
+        <a href="access.html" class="hover:underline">アクセス</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 Cafe Lento</div>
+    </div>
+  </footer>
+
+  <!-- UI scripts（TOPと同じ挙動） -->
+  <script>
+      // モバイルメニュー
+      (() => {
+        const btn = document.querySelector('[data-menu-btn]');
+        const drawer = document.querySelector('[data-drawer]');
+        const nav = document.querySelector('[data-menu]');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', () => {
+          const isHidden = nav.classList.contains('hidden');
+          nav.classList.toggle('hidden');
+          if (drawer) drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', (!isHidden).toString());
+        });
+      })();
+
+    // スクロール影
+    (() => {
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('shadow', (window.scrollY || 0) > 4);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+
+    // Reveal
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    // テキストエリア自動伸縮
+    (() => {
+      const ta = document.getElementById('message');
+      if (!ta) return;
+      const autoResize = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+      ['input', 'change'].forEach(ev => ta.addEventListener(ev, autoResize));
+      autoResize();
+    })();
+
+    // ネイティブ制約バリデーションの視覚フィードバック
+    document.querySelector('form')?.addEventListener('submit', (e) => {
+      const form = e.target;
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        form.querySelectorAll(':invalid').forEach(el => el.classList.add('field-error'));
+        form.reportValidity();
+      }
+    });
+  </script>
+</body>
+
+</html>

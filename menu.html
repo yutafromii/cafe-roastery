@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>メニュー｜Cafe Lento</title>
+  <meta name="description" content="Cafe Lento のメニュー。自家焙煎コーヒー、エスプレッソ、季節のドリンク、焼き菓子、ライトミールをご紹介。テイクアウトOK・アレルゲン表記あり。" />
+
+  <!-- OGP -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="メニュー｜Cafe Lento">
+  <meta property="og:description" content="自家焙煎コーヒー、季節のドリンク、焼き菓子、ライトミール。">
+  <meta property="og:image" content="images/ogp-cafe.jpg">
+  <meta property="og:url" content="menu.html">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cocoa: { 50: '#FBF6F2', 100: '#F5EAE0', 200: '#EBD7C5', 300: '#DFBFA4', 400: '#C79774', 500: '#A46F4E', 600: '#7F5536', 700: '#5E3F27', 800: '#452E1D', 900: '#2F2015' },
+            honey: { 50: '#FFF9E9', 200: '#FDE3A7', 400: '#F5C66A', 600: '#E3A425' },
+            leaf: { 50: '#EEF7F1', 300: '#BEE0C9', 600: '#76B493' }
+          },
+          fontFamily: {
+            sans: ["Noto Sans JP", "sans-serif"],
+            inter: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            clay: '0 10px 24px rgba(17,24,39,.08), inset 0 -1px 4px rgba(255,255,255,.5)',
+            soft: '0 16px 36px rgba(17,24,39,.10)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer base{
+      html{scroll-behavior:smooth}
+      body{@apply bg-white text-slate-800 font-sans}
+      .container-1200{@apply max-w-[1200px] mx-auto px-6}
+    }
+    @layer components{
+      .btn{@apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-medium transition shadow-sm}
+      .btn:hover{@apply -translate-y-0.5 shadow}
+      .btn:focus-visible{@apply ring-2 ring-honey-400 ring-offset-2}
+      .btn-primary{@apply bg-honey-600 text-white hover:bg-honey-400}
+      .btn-ghost{@apply bg-white text-slate-800 border border-slate-200 hover:bg-slate-50}
+      .pill{@apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-sans bg-honey-50 text-slate-700 border border-amber-100}
+      .tag{@apply inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-sans border border-slate-200 bg-white}
+      .card{@apply bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm transition}
+      .card:hover{@apply -translate-y-0.5 shadow-soft}
+      .nav-link{@apply relative px-3 py-1 rounded-full transition font-sans text-sm text-slate-700}
+      .nav-link:hover{@apply bg-slate-100}
+      .nav-link.active{@apply bg-slate-900 text-white}
+      .band{@apply bg-slate-50}
+      .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+      .reveal.in{opacity:1; transform:translateY(0)}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip link -->
+  <a href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 bg-slate-900 text-white px-3 py-2 rounded">本文へスキップ</a>
+
+  <!-- Top Notice（index.html と統一） -->
+  <div class="band border-b border-slate-200">
+    <div class="container-1200 py-2 text-xs font-sans text-slate-600 flex items-center justify-between">
+      <span>平日 9:00–19:00 / 土日 10:00–18:00｜無料Wi-Fi・電源あり・テイクアウトOK</span>
+      <a href="tel:0312345678"
+        class="underline decoration-honey-600 decoration-2 underline-offset-4 hover:opacity-90">TEL 03-1234-5678</a>
+    </div>
+  </div>
+
+  <!-- Header（index.html と統一） -->
+  <header id="site-header"
+    class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200 transition-shadow">
+    <div class="container-1200 h-16 flex items-center justify-between">
+      <a href="index.html" class="text-honey-600 font-bold tracking-wide">Cafe Lento</a>
+      <button class="md:hidden p-2 rounded-full bg-slate-100" aria-label="メニュー" data-menu-btn>☰</button>
+      <nav class="hidden md:flex items-center gap-2" data-menu>
+        <a href="menu.html" class="nav-link active">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link">私たち</a>
+        <a href="access.html" class="nav-link">アクセス</a>
+        <a href="contact.html" class="btn btn-primary ml-2">お問い合わせ</a>
+      </nav>
+    </div>
+    <!-- Drawer -->
+    <div class="md:hidden hidden border-t border-slate-200" data-drawer>
+      <div class="px-6 py-4 flex flex-col gap-2 text-sm font-sans">
+        <a href="menu.html" class="nav-link active">メニュー</a>
+        <a href="beans.html" class="nav-link">コーヒー豆</a>
+        <a href="story.html" class="nav-link">私たち</a>
+        <a href="access.html" class="nav-link">アクセス</a>
+        <a href="contact.html" class="btn btn-primary mt-2">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero（index.html と同じ“写真＋白グラデ”方式） -->
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="images/menu-hero.jpg" alt="カップと焼き菓子の静物" class="w-full h-[320px] md:h-[460px] object-cover">
+        <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.85))]"></div>
+      </div>
+      <div class="container-1200 relative py-10 md:py-16">
+        <span class="pill">テイクアウトOK・すべて税込</span>
+        <h1 class="mt-3 text-3xl md:text-5xl font-semibold leading-tight text-slate-900">メニュー</h1>
+        <p class="mt-3 max-w-2xl text-slate-700">自家焙煎のやさしいコーヒーと、焼きたての焼き菓子。</p>
+      </div>
+    </section>
+
+    <!-- Sticky Subnav + Filter -->
+    <div class="sticky top-16 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="container-1200 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <nav class="flex flex-wrap gap-2 text-sm font-sans">
+          <a href="#coffee" class="nav-link" data-spy>コーヒー</a>
+          <a href="#espresso" class="nav-link" data-spy>エスプレッソ</a>
+          <a href="#noncoffee" class="nav-link" data-spy>ティー/その他</a>
+          <a href="#sweets" class="nav-link" data-spy>焼き菓子</a>
+          <a href="#lightmeal" class="nav-link" data-spy>ライトミール</a>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-sans">
+          <button class="tag" data-filter="all">すべて</button>
+          <button class="tag" data-filter="hot">Hot</button>
+          <button class="tag" data-filter="iced">Iced</button>
+          <button class="tag" data-filter="takeout">テイクアウト</button>
+          <button class="tag" data-filter="glutenfree">Gluten-free</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sections -->
+    <section id="coffee" class="container-1200 py-12 md:py-16">
+      <header class="flex items-end justify-between gap-6">
+        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">コーヒー（ハンドドリップ）</h2>
+        <span class="text-sm font-sans text-slate-600">本日の豆からお選びください</span>
+      </header>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="card group" data-tags="hot iced takeout">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-pourover.jpg" alt="ハンドドリップコーヒー"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">ハンドドリップ</h3>
+              <div class="font-sans text-sm text-slate-600">¥520</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">浅〜中深煎りから。本日のおすすめはスタッフまで。</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tag">Hot</span><span class="tag">Iced</span><span class="tag">Takeout</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card group" data-tags="iced takeout">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-coldbrew.jpg" alt="コールドブリュー"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">コールドブリュー</h3>
+              <div class="font-sans text-sm text-slate-600">¥560</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">低温長時間抽出でなめらかな口当たり。砂糖不使用でも甘み。</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tag">Iced</span><span class="tag">Takeout</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card group" data-tags="hot takeout">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-au-lait.jpg" alt="カフェオレ"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">カフェオレ</h3>
+              <div class="font-sans text-sm text-slate-600">¥540</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">やさしいミルク感で飲みやすい一杯。豆乳への変更可（+¥60）。</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="tag">Hot</span><span class="tag">Takeout</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="espresso" class="band border-y border-slate-200">
+      <div class="container-1200 py-12 md:py-16">
+        <header class="flex items-end justify-between gap-6">
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">エスプレッソ</h2>
+          <span class="text-sm font-sans text-slate-600">＋¥60でソイ/オーツ変更</span>
+        </header>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card group" data-tags="hot takeout">
+            <figure class="aspect-[4/3] overflow-hidden">
+              <img src="images/menu-espresso.jpg" alt="エスプレッソ"
+                class="w-full h-full object-cover transition group-hover:scale-105">
+            </figure>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-slate-900">エスプレッソ</h3>
+                <div class="font-sans text-sm text-slate-600">¥380</div>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">シングル/ダブル。チョコのような厚み。</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="tag">Hot</span><span class="tag">Takeout</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card group" data-tags="hot iced takeout">
+            <figure class="aspect-[4/3] overflow-hidden">
+              <img src="images/menu-latte.jpg" alt="カフェラテ"
+                class="w-full h-full object-cover transition group-hover:scale-105">
+            </figure>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-slate-900">カフェラテ</h3>
+                <div class="font-sans text-sm text-slate-600">¥540</div>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">深煎りエスプレッソをミルクで包んだ甘み。豆乳/オーツに変更可（+¥60）。</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="tag">Hot</span><span class="tag">Iced</span><span class="tag">Takeout</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card group" data-tags="hot iced takeout">
+            <figure class="aspect-[4/3] overflow-hidden">
+              <img src="images/menu-cappuccino.jpg" alt="カプチーノ"
+                class="w-full h-full object-cover transition group-hover:scale-105">
+            </figure>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-slate-900">カプチーノ</h3>
+                <div class="font-sans text-sm text-slate-600">¥520</div>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">ふわっとミルク、ほろ苦い後味。豆乳/オーツに変更可（+¥60）。</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="tag">Hot</span><span class="tag">Iced</span><span class="tag">Takeout</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="noncoffee" class="container-1200 py-12 md:py-16">
+      <header class="flex items-end justify-between gap-6">
+        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">ティー / その他</h2>
+        <span class="text-sm font-sans text-slate-600">ノンカフェインあり</span>
+      </header>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="card group" data-tags="hot iced">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-tea.jpg" alt="アールグレイティー"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">アールグレイ</h3>
+              <div class="font-sans text-sm text-slate-600">¥480</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">ベルガモット香る紅茶。ミルク/レモン可。</p>
+            <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Hot</span><span class="tag">Iced</span></div>
+          </div>
+        </article>
+
+        <article class="card group" data-tags="hot takeout">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-cocoa.jpg" alt="ココア"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">自家製ココア</h3>
+              <div class="font-sans text-sm text-slate-600">¥520</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">ビター寄り。ホイップ(+¥60)。豆乳変更可（+¥60）。</p>
+            <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Hot</span><span class="tag">Takeout</span></div>
+          </div>
+        </article>
+
+        <article class="card group" data-tags="iced takeout">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-lemonade.jpg" alt="自家製レモネード"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">自家製レモネード</h3>
+              <div class="font-sans text-sm text-slate-600">¥520</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">低糖シロップで後味すっきり。</p>
+            <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Iced</span><span class="tag">Takeout</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sweets" class="band border-y border-slate-200">
+      <div class="container-1200 py-12 md:py-16">
+        <header class="flex items-end justify-between gap-6">
+          <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">焼き菓子</h2>
+          <span class="text-sm font-sans text-slate-600">午前中に焼き上げ</span>
+        </header>
+        <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="card group" data-tags="takeout">
+            <figure class="aspect-[4/3] overflow-hidden">
+              <img src="images/menu-scone.jpg" alt="自家製スコーン"
+                class="w-full h-full object-cover transition group-hover:scale-105">
+            </figure>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-slate-900">自家製スコーン</h3>
+                <div class="font-sans text-sm text-slate-600">¥320</div>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">プレーン/チョコ/季節の果実。原材料の変更はご相談ください。</p>
+              <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Takeout</span></div>
+            </div>
+          </article>
+
+          <article class="card group" data-tags="takeout glutenfree">
+            <figure class="aspect-[4/3] overflow-hidden">
+              <img src="images/menu-cheesecake.jpg" alt="ベイクドチーズケーキ"
+                class="w-full h-full object-cover transition group-hover:scale-105">
+            </figure>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-slate-900">ベイクドチーズケーキ</h3>
+                <div class="font-sans text-sm text-slate-600">¥520</div>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">小麦粉不使用（GF）。濃厚だけど後味軽く。</p>
+              <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Gluten-free</span><span
+                  class="tag">Takeout</span></div>
+            </div>
+          </article>
+
+          <article class="card group" data-tags="takeout">
+            <figure class="aspect-[4/3] overflow-hidden">
+              <img src="images/menu-tart.jpg" alt="季節のフルーツタルト"
+                class="w-full h-full object-cover transition group-hover:scale-105">
+            </figure>
+            <div class="p-6">
+              <div class="flex items-baseline justify-between">
+                <h3 class="font-semibold text-slate-900">季節のフルーツタルト</h3>
+                <div class="font-sans text-sm text-slate-600">¥560</div>
+              </div>
+              <p class="mt-2 text-sm text-slate-700">旬の果物を軽いカスタードで。</p>
+              <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Takeout</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="lightmeal" class="container-1200 py-12 md:py-16">
+      <header class="flex items-end justify-between gap-6">
+        <h2 class="text-2xl md:text-3xl font-semibold text-slate-900">ライトミール</h2>
+        <span class="text-sm font-sans text-slate-600">11:00–14:00（数量限定）</span>
+      </header>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="card group" data-tags="takeout">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-sand.jpg" alt="グリルチキンサンド"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">グリルチキンサンド</h3>
+              <div class="font-sans text-sm text-slate-600">¥680</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">ハーブチキン、リーフ、ハニーマスタード。</p>
+            <div class="mt-3 flex flex-wrap gap-2"><span class="tag">Takeout</span></div>
+          </div>
+        </article>
+
+        <article class="card group" data-tags="">
+          <figure class="aspect-[4/3] overflow-hidden">
+            <img src="images/menu-salad.jpg" alt="季節のサラダボウル"
+              class="w-full h-full object-cover transition group-hover:scale-105">
+          </figure>
+          <div class="p-6">
+            <div class="flex items-baseline justify-between">
+              <h3 class="font-semibold text-slate-900">季節のサラダボウル</h3>
+              <div class="font-sans text-sm text-slate-600">¥640</div>
+            </div>
+            <p class="mt-2 text-sm text-slate-700">雑穀、ロースト野菜、レモンヴィネグレット。</p>
+            <!-- タグ非表示（フィルタ対象外） -->
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- 注意書き -->
+    <section class="container-1200 py-10 text-xs font-sans text-slate-500">
+      ※表示価格は税込です。仕入れ状況で内容が一部変更になる場合があります。アレルゲン表示は店頭でもご確認いただけます。乳成分の代替（豆乳/オーツ等）はスタッフまでお申し付けください。
+    </section>
+  </main>
+
+  <!-- Footer（index.html と統一） -->
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="container-1200 py-10 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-semibold text-honey-700">Cafe Lento</div>
+        <p class="mt-2 text-slate-600">灯りと木の香りに包まれる、あたたかな時間を。</p>
+      </div>
+      <nav class="grid grid-cols-2 gap-2">
+        <a href="menu.html" class="hover:underline">メニュー</a>
+        <a href="beans.html" class="hover:underline">コーヒー豆</a>
+        <a href="story.html" class="hover:underline">私たち</a>
+        <a href="access.html" class="hover:underline">アクセス</a>
+        <a href="contact.html" class="hover:underline">お問い合わせ</a>
+      </nav>
+      <div class="text-slate-500">© 2025 Cafe Lento</div>
+    </div>
+  </footer>
+
+  <!-- Scripts (menu toggle, header shadow, reveal, scrollspy, filter) -->
+  <script>
+      // モバイルメニュー
+      (() => {
+        const btn = document.querySelector('[data-menu-btn]');
+        const drawer = document.querySelector('[data-drawer]');
+        const nav = document.querySelector('[data-menu]');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', () => {
+          const isHidden = nav.classList.contains('hidden');
+          nav.classList.toggle('hidden');
+          if (drawer) drawer.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', (!isHidden).toString());
+        });
+      })();
+
+    // Header shadow
+    (() => {
+      const header = document.getElementById('site-header');
+      const onScroll = () => header.classList.toggle('shadow', (window.scrollY || 0) > 4);
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    })();
+
+    // Reveal
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    })();
+
+    // ScrollSpy for subnav
+    (() => {
+      const links = [...document.querySelectorAll('[data-spy]')];
+      const sections = links.map(a => document.querySelector(a.getAttribute('href')));
+      if (!('IntersectionObserver' in window)) return;
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const id = '#' + entry.target.id;
+          const link = links.find(a => a.getAttribute('href') === id);
+          if (entry.isIntersecting) {
+            links.forEach(a => a.classList.remove('active'));
+            if (link) link.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+      sections.forEach(sec => sec && io.observe(sec));
+    })();
+
+    // Simple tag filter
+    (() => {
+      const buttons = document.querySelectorAll('[data-filter]');
+      const items = document.querySelectorAll('[data-tags]');
+      let current = 'all';
+      const update = () => {
+        items.forEach(el => {
+          const tags = (el.getAttribute('data-tags') || '').split(' ').filter(Boolean);
+          const show = current === 'all' || tags.includes(current);
+          el.style.display = show ? '' : 'none';
+        });
+        buttons.forEach(b => b.classList.toggle('bg-slate-900', b.dataset.filter === current));
+        buttons.forEach(b => b.classList.toggle('text-white', b.dataset.filter === current));
+      };
+      buttons.forEach(b => b.addEventListener('click', () => { current = b.dataset.filter; update(); }));
+      update();
+    })();
+  </script>
+</body>
+
+</html>
